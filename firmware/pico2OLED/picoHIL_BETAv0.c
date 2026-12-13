@@ -104,6 +104,7 @@ const uint LED_PIN = PICO_DEFAULT_LED_PIN;
 const uint GPIO22_MONITOR_OUTPUT = 22;
 
 // GPIOs definidas na PCB do picoHIL
+const uint GPIO0_INPUT = 0, GPIO1_INPUT = 1, GPIO2_INPUT = 2, GPIO3_INPUT = 3;
 const uint GPIO6_INPUT = 6, GPIO7_INPUT = 7, GPIO8_INPUT = 8, GPIO9_INPUT = 9;
 const uint GPIO10_OUTPUT = 10, GPIO11_OUTPUT = 11, GPIO12_OUTPUT = 12, GPIO13_OUTPUT = 13;
 
@@ -132,6 +133,9 @@ int main()
 
     gpio_init(GPIO6_INPUT); gpio_set_dir(GPIO6_INPUT, GPIO_IN);
     gpio_pull_down(GPIO6_INPUT);
+
+    gpio_init(GPIO0_INPUT); gpio_set_dir(GPIO0_INPUT, GPIO_IN);
+    gpio_pull_up(GPIO0_INPUT);
 
     // Set up our UART
     uart_init(UART_ID, BAUD_RATE);
@@ -216,6 +220,7 @@ int main()
         adc2_val = (float)adc_read() / 4095.0f;
 
         io0_val =  (float)gpio_get(GPIO6_INPUT);
+        //io0_val =  (float)!gpio_get(GPIO0_INPUT);
        
         // Controle de passo em tempo real
         uint64_t circuit_stepcost, now = micros();

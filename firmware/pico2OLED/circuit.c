@@ -193,17 +193,17 @@ void output_circuit(ms_circuit_t *c)
     Vsw = ms_get_node_voltage(c, 2);
     // Normaliza 0–3.3 V para 0–1
     uint16_t duty = ms_signal_to_pwm(Vsw, 1.0f/3.3f, 0.0f, PWM_WRAP);
-    pwm_set_chan_level(pwm_gpio_to_slice_num(17), PWM_CHAN_B, duty);
+    pwm_set_chan_level(pwm_gpio_to_slice_num(14), PWM_CHAN_A, duty);
 
     Vo = ms_get_node_voltage(c, 3);
     duty = ms_signal_to_pwm(Vo, 1.0f/3.3f, 0.0f, PWM_WRAP);
-    pwm_set_chan_level(pwm_gpio_to_slice_num(18), PWM_CHAN_A, duty);
+    pwm_set_chan_level(pwm_gpio_to_slice_num(15), PWM_CHAN_B, duty);
 
     iL1 = ms_get_element_current(c, 1); // 1 => Indutor
     duty = ms_signal_to_pwm(iL1, 25.0f*1.0f/3.3f, 0.0f, PWM_WRAP);
     //Vo = ms_get_node_voltage(c, 4);
     //duty = ms_signal_to_pwm(Vo, 1.0f/3.3f, 0.0f, PWM_WRAP);
-    pwm_set_chan_level(pwm_gpio_to_slice_num(19), PWM_CHAN_B, duty);  
+    pwm_set_chan_level(pwm_gpio_to_slice_num(20), PWM_CHAN_A, duty);  
 #else
     // my_circuit
 
@@ -345,6 +345,8 @@ void setup_boost_dual(ms_circuit_t *c,
     float d_roff = 10e6f;
     float d_vf   = 0.1f;
 
+    const uint GPIO0_INPUT = 0;
+
     // Indutor entre Vin e nó da chave
     ms_add_inductor(c, n_vin, n_sw, L);
 
@@ -352,6 +354,7 @@ void setup_boost_dual(ms_circuit_t *c,
     SwCtrl = ms_add_voltage_source(c, n_ctl_p, n_gnd, 0.0f);
     // io_in = 0 → 0 V ; io_in = 1 → 5 V
     ms_set_source_external(c, SwCtrl, io_in, 5.0f, 0.0f);
+    //ms_set_source_external(c, SwCtrl, !gpio_get(GPIO0_INPUT), 5.0f, 0.0f);
 
     ms_add_switch(c, n_sw, n_gnd, n_ctl_p, n_gnd, ron, roff, vth);
 
@@ -520,8 +523,9 @@ void update_3f_sources(ms_circuit_t *c, volatile float *adc_in)
     float gain = (*adc_in);
     float V_amp_eff = V_amp * gain;
 
+    const uint GPIO0_INPUT = 0;
     // Atualiza cada fonte senoidal com nova amplitude
-    ms_set_source_sine(c, Va, 0.0f, V_amp_eff, freq,   0.0f);   // Fase A
+    ms_set_source_sine(c, Va, 0.0f, V_amp_eff*gpio_get(GPIO0_INPUT), freq,   0.0f);   // Fase A
     ms_set_source_sine(c, Vb, 0.0f, V_amp_eff, freq, 120.0f/(180.0f/M_PI));   // Fase B
     ms_set_source_sine(c, Vc, 0.0f, V_amp_eff, freq, 240.0f/(180.0f/M_PI));   // Fase C
 }
