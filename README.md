@@ -215,6 +215,7 @@ flowchart LR
 ```
 
 **Resultados experimentais:** [Resultado da simulação do circuito RLC - 1](https://github.com/danielbezerra83/picoHIL/tree/main/images/RLCEXTfRESv0.png), condição próximas da ressonância e
+
 [Resultado da simulação do circuito RLC - 2](https://github.com/danielbezerra83/picoHIL/tree/main/images/RLCEXT_AbvfRESv0.png), acima da ressonância.
 
 Na descrição das medições:
