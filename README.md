@@ -189,7 +189,7 @@ flowchart LR
     I --> DAC2[PWM-DAC]
 ```
 
-**Resultados experimentais:** [consultar as imagens do experimento RL na pasta `images/`](https://github.com/danielbezerra83/picoHIL/tree/main/images).
+**Resultados experimentais:** [Resultado da simulação do circuito RL](https://github.com/danielbezerra83/picoHIL/tree/main/images/RLSINEXTv0.png).
 
 Na captura de osciloscópio descrita originalmente:
 
@@ -214,7 +214,8 @@ flowchart LR
     VC --> P2[PWM-DAC]
 ```
 
-**Resultados experimentais:** [consultar as capturas do circuito RLC na pasta `images/`](https://github.com/danielbezerra83/picoHIL/tree/main/images), incluindo as condições próximas e acima da ressonância.
+**Resultados experimentais:** [Resultado da simulação do circuito RLC - 1](https://github.com/danielbezerra83/picoHIL/tree/main/images/RLCEXTfRESv0.png), condição próximas da ressonância e
+[Resultado da simulação do circuito RLC - 2](https://github.com/danielbezerra83/picoHIL/tree/main/images/RLCEXT_AbvfRESv0.png), acima da ressonância.
 
 Na descrição das medições:
 
