@@ -189,6 +189,8 @@ flowchart LR
     I --> DAC2[PWM-DAC]
 ```
 
+**Resultados experimentais:** [consultar as imagens do experimento RL na pasta `images/`](https://github.com/danielbezerra83/picoHIL/tree/main/images).
+
 Na captura de osciloscópio descrita originalmente:
 
 - **Canal 4 (azul):** tensão externa;
@@ -211,6 +213,8 @@ flowchart LR
     IL --> P1[PWM-DAC]
     VC --> P2[PWM-DAC]
 ```
+
+**Resultados experimentais:** [consultar as capturas do circuito RLC na pasta `images/`](https://github.com/danielbezerra83/picoHIL/tree/main/images), incluindo as condições próximas e acima da ressonância.
 
 Na descrição das medições:
 
